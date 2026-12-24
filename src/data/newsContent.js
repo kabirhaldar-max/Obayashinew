@@ -81,7 +81,7 @@ export const newsArticles = [
     summary: "We caution stakeholders against suspicious emails falsely claiming to be sent from the President of Obayashi or members of our executive board.",
     link: "/news/news20260514",
     isExternal: false,
-    content: "We have detected a series of fraudulent email phishing attempts targeted at business partners and members of the public. These unauthorized correspondences misuse the names of Obayashi’s executive officers to request money transfers, signature sign-offs, or personal data. Please verify any email source carefully. Obayashi Corporation does not issue transaction demands or legal notifications through unverified external email platforms."
+    content: "We have detected a series of fraudulent email phishing attempts targeted at business partners and members of the public. These unauthorized correspondences misuse the names of Obayashi’s executive officers to request money transfers, signature sign-offs, or personal data. Please verify any email source carefully. Official India correspondence originates solely from verified @obic.co.in addresses, and Obayashi Corporation does not issue transaction demands or legal notifications through unverified external email platforms. Report suspicious emails to legal@obic.co.in or verify official HR communications via hrd@obic.co.in."
   },
   {
     id: "news20260513",

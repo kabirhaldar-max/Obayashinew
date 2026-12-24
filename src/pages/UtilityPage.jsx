@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ShieldCheck, FileText, Globe, Eye } from 'lucide-react';
+import { ShieldCheck, FileText, Globe, Eye, Mail } from 'lucide-react';
 
 const policies = {
   "privacy-policy": {
     title: "Privacy Policy",
     subtitle: "How Obayashi protects your personal data and maintains online confidentiality.",
     icon: <ShieldCheck size={36} className="text-red" />,
+    contactLabel: "Privacy & Data Compliance Desk",
+    contactEmail: "legal@obic.co.in",
     content: [
       {
         section: "1. Core Commitment",
@@ -26,6 +28,8 @@ const policies = {
     title: "Terms of Use",
     subtitle: "Operational parameters and legal frameworks governing your use of this portal.",
     icon: <FileText size={36} className="text-blue" />,
+    contactLabel: "Legal & Authorization Affairs",
+    contactEmail: "legal@obic.co.in",
     content: [
       {
         section: "1. Intellectual Property rights",
@@ -45,6 +49,8 @@ const policies = {
     title: "Social Media Policy",
     subtitle: "Guidelines and codes of conduct for our corporate profiles and brand representatives.",
     icon: <Globe size={36} className="text-red" />,
+    contactLabel: "Brand & Legal Compliance Desk",
+    contactEmail: "legal@obic.co.in",
     content: [
       {
         section: "1. Official Brand Statements",
@@ -64,6 +70,8 @@ const policies = {
     title: "Web Accessibility Standards",
     subtitle: "Our commitment to ensuring this site is usable for everyone, including those with visual aids.",
     icon: <Eye size={36} className="text-blue" />,
+    contactLabel: "Accessibility Feedback & Support",
+    contactEmail: "hrd@obic.co.in",
     content: [
       {
         section: "1. Target Standards",
@@ -124,6 +132,27 @@ export default function UtilityPage() {
               </p>
             </div>
           ))}
+
+          {policy.contactEmail && (
+            <div className="contact-info-card" style={{ marginTop: '32px' }}>
+              <div className="info-item" style={{ marginBottom: 0 }}>
+                <Mail size={18} className="info-icon" />
+                <div>
+                  <h4>{policy.contactLabel}</h4>
+                  <p>
+                    For official inquiries regarding this policy, write to{' '}
+                    <a
+                      href={`mailto:${policy.contactEmail}`}
+                      className="text-[var(--primary-red)] font-semibold hover:underline"
+                    >
+                      {policy.contactEmail}
+                    </a>{' '}
+                    or visit our <Link to="/contact" className="underline hover:text-[var(--primary-red)]">Contact page</Link>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

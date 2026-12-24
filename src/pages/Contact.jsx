@@ -1,6 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, ShieldCheck, Mail, Building2, Phone, AlertCircle } from 'lucide-react';
 
+const INQUIRY_DESK_MAP = {
+  'Business Inquiry': { label: 'Domestic/Overseas Construction Business', email: 'hrd@obic.co.in', desk: 'India Corporate & HR Desk' },
+  'IR Inquiry': { label: 'Investor Relations (Financial & Stock)', email: 'hrd@obic.co.in', desk: 'Corporate Relations Desk' },
+  'ESG Inquiry': { label: 'Sustainability & ESG Materiality', email: 'hrd@obic.co.in', desk: 'Corporate & ESG Desk' },
+  'Human Resources': { label: 'Human Resources & Employee Relations', email: 'hrd@obic.co.in', desk: 'Human Resources Division' },
+  'Careers & Recruitment': { label: 'Careers & Recruitment Applications', email: 'recruitment@obic.co.in', desk: 'Careers & Recruitment Desk' },
+  'Talent Acquisition': { label: 'Executive & Engineering Talent Acquisition', email: 'talentacquisition@obic.co.in', desk: 'Talent Acquisition Team' },
+  'Employee Onboarding': { label: 'Employee Onboarding & Orientation', email: 'Onboard1@obic.co.in', desk: 'Employee Onboarding Services', emails: ['Onboard1@obic.co.in', 'Onboard2@obic.co.in', 'Onboard3@obic.co.in'] },
+  'Legal & Compliance': { label: 'Legal, Contracts & Compliance Affairs', email: 'legal@obic.co.in', desk: 'Legal & Compliance Affairs' },
+  'General Inquiry': { label: 'General Information Request', email: 'hrd@obic.co.in', desk: 'India Central Desk' }
+};
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -96,6 +108,20 @@ export default function Contact() {
                 <div className="success-spec-box">
                   <p><strong>Inquiry ID:</strong> OB-{Math.floor(100000 + Math.random() * 900000)}</p>
                   <p><strong>Type:</strong> {formData.inquiryType}</p>
+                  <p><strong>Routed Desk:</strong></p>
+                  <div className="flex flex-col gap-0.5 pl-2">
+                    {(INQUIRY_DESK_MAP[formData.inquiryType]?.emails || [
+                      (INQUIRY_DESK_MAP[formData.inquiryType] || INQUIRY_DESK_MAP['General Inquiry']).email
+                    ]).map((addr) => (
+                      <a
+                        key={addr}
+                        href={`mailto:${addr}`}
+                        className="text-[var(--primary-red)] font-semibold hover:underline"
+                      >
+                        {addr}
+                      </a>
+                    ))}
+                  </div>
                   <p><strong>Reply to:</strong> {formData.email}</p>
                 </div>
                 <button
@@ -192,11 +218,24 @@ export default function Contact() {
                     onChange={handleChange}
                     className="form-select-element"
                   >
-                    <option value="Business Inquiry">Domestic/Overseas Construction Business</option>
-                    <option value="IR Inquiry">Investor Relations (Financial & Stock)</option>
-                    <option value="ESG Inquiry">Sustainability & ESG Materiality</option>
-                    <option value="General Inquiry">General Information Request</option>
+                    {Object.entries(INQUIRY_DESK_MAP).map(([value, meta]) => (
+                      <option key={value} value={value}>{meta.label}</option>
+                    ))}
                   </select>
+                  <div className="text-[12px] text-gray-500 mt-1 flex flex-col gap-0.5">
+                    <span>Routed to {INQUIRY_DESK_MAP[formData.inquiryType]?.desk}:</span>
+                    {(INQUIRY_DESK_MAP[formData.inquiryType]?.emails || [
+                      INQUIRY_DESK_MAP[formData.inquiryType]?.email || 'hrd@obic.co.in'
+                    ]).map((addr) => (
+                      <a
+                        key={addr}
+                        href={`mailto:${addr}`}
+                        className="text-[var(--primary-red)] font-medium hover:underline w-fit"
+                      >
+                        {addr}
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Subject */}
@@ -314,8 +353,16 @@ export default function Contact() {
                 <Mail size={18} className="info-icon" />
                 <div>
                   <h4>Employee Onboarding Services</h4>
-                  <p><a href="mailto:onboard@obic.co.in" className="hover:text-[var(--primary-red)] font-semibold transition-colors">onboard@obic.co.in</a></p>
-                  <span className="text-[12px] text-gray-500">New hire documentations and orientation</span>
+                  <div className="flex flex-col gap-1 my-1">
+                    {['Onboard1@obic.co.in', 'Onboard2@obic.co.in', 'Onboard3@obic.co.in'].map((addr) => (
+                      <p key={addr}>
+                        <a href={`mailto:${addr}`} className="hover:text-[var(--primary-red)] font-semibold transition-colors">
+                          {addr}
+                        </a>
+                      </p>
+                    ))}
+                  </div>
+                  <span className="text-[12px] text-gray-500">New hire documentation, verification and orientation</span>
                 </div>
               </div>
             </div>
@@ -436,7 +483,10 @@ export default function Contact() {
                 <h4>Security & Governance Notice</h4>
               </div>
               <p className="security-card-text">
-                Verify any email source carefully. Official correspondence from Obayashi Corporation in India originates solely from verified <strong>@obic.co.in</strong> domains. Obayashi Corporation does not issue transactional funds requests or recruitment fees through unverified external email platforms. Report any suspicious correspondences impersonating Obayashi management.
+                Verify any email source carefully. Official correspondence from Obayashi Corporation in India originates solely from verified <strong>@obic.co.in</strong> domains. Obayashi Corporation does not issue transactional funds requests or recruitment fees through unverified external email platforms. Report any suspicious correspondences impersonating Obayashi management to{' '}
+                <a href="mailto:legal@obic.co.in" className="text-[var(--primary-red)] font-semibold hover:underline">legal@obic.co.in</a>, or verify hiring and HR notices via{' '}
+                <a href="mailto:recruitment@obic.co.in" className="text-[var(--primary-red)] font-semibold hover:underline">recruitment@obic.co.in</a> /{' '}
+                <a href="mailto:hrd@obic.co.in" className="text-[var(--primary-red)] font-semibold hover:underline">hrd@obic.co.in</a>.
               </p>
               <div style={{ marginTop: '14px', paddingTop: '14px', borderTop: '1px solid #ffd1d5' }}>
                 <p className="security-card-text">

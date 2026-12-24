@@ -149,7 +149,7 @@ export default function Leadership() {
               </p>
               <ul className="gov-check-list">
                 <li><CheckCircle2 size={14} /> Zero-tolerance compliance guidelines</li>
-                <li><CheckCircle2 size={14} /> Anonymous whistleblower hotline</li>
+                <li><CheckCircle2 size={14} /> Compliance &amp; whistleblower desk: <a href="mailto:legal@obic.co.in" className="text-[var(--primary-red)] font-medium hover:underline">legal@obic.co.in</a></li>
               </ul>
             </div>
 
